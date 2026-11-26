@@ -2,7 +2,7 @@ name: Pull helpdesk mail
 
 on:
   schedule:
-    - cron: "3-58/5 * * * *"     # every 5 minutes (GitHub can run it a few minutes late). Times are UTC.
+    - cron: "7,22,37,52 * * * *"     # every 15 minutes (GitHub can run it a few minutes late). Times are UTC.
   workflow_dispatch:              # adds a "Run workflow" button so you can test by hand
 
 concurrency:
