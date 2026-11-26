@@ -1,0 +1,27 @@
+name: Pull helpdesk mail
+
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"     # every 5 minutes (GitHub can run it a few minutes late). Times are UTC.
+  workflow_dispatch:              # adds a "Run workflow" button so you can test by hand
+
+concurrency:
+  group: mail-pull
+  cancel-in-progress: false       # never run two at once
+
+permissions:
+  contents: read
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull mail and hand it to the website
+        run: python3 mail_pull.py
+        env:
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          APP_URL: ${{ secrets.APP_URL }}
+          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
